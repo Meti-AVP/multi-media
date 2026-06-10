@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multimedia — Final Revision</title>
+  <meta name="description" content="Interactive final revision for the Multimedia course — essay questions, MCQ review, and a self-test quiz mode." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Sora:wght@400;600;700;800&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Preloader ===== -->
+  <div id="preloader">
+    <div class="pre-wave">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pre-text">MULTIMEDIA</div>
+    <div class="pre-sub">Preparing your revision…</div>
+    <div class="pre-bar"><i></i></div>
+  </div>
+
+  <!-- ===== Animated background ===== -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="grain"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- ===== Navbar ===== -->
+  <header id="navbar" dir="ltr">
+    <a class="brand" href="#" data-nav="home">
+      <span class="brand-mark">◈</span>
+      <span class="brand-txt">Multimedia<small>Final Revision</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#" data-nav="home">Home</a>
+      <a href="#" data-nav="essays">Essays</a>
+      <a href="#" data-nav="mcq">MCQ Review</a>
+      <a href="#" data-nav="quiz" class="nav-cta">Test Yourself</a>
+    </nav>
+    <button id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- ===== Main ===== -->
+  <main id="app">
+
+    <!-- ============ HOME ============ -->
+    <section class="view" id="view-home" dir="ltr">
+      <div class="hero">
+        <div class="hero-badge">Multimedia Course · Complete Final Revision</div>
+        <h1 class="hero-title">
+          <span class="line">Study <em>smarter</em>,</span>
+          <span class="line">ace the <em>exam</em>.</span>
+        </h1>
+        <p class="hero-desc">
+          Every question for the Multimedia course in one place — all essay questions
+          (long answers smartly condensed), the full MCQ bank, plus an interactive
+          quiz mode that grades you instantly.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat"><b data-count="30">0</b><span>Essay Questions</span></div>
+          <div class="stat"><b data-count="204">0</b><span>MCQ Questions</span></div>
+          <div class="stat"><b data-count="6">0</b><span>Chapters</span></div>
+        </div>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" data-nav="essays">Start Studying</button>
+          <button class="btn btn-ghost" data-nav="quiz">Test Yourself Now</button>
+        </div>
+      </div>
+
+      <div class="modes">
+        <article class="mode-card reveal" data-nav="essays">
+          <div class="mode-ic">📖</div>
+          <h3>Essay Section</h3>
+          <p>All essay questions with answers condensed for easy memorizing. Important doctor-highlighted questions are marked.</p>
+          <span class="mode-go">Open section →</span>
+        </article>
+
+        <article class="mode-card reveal" data-nav="mcq">
+          <div class="mode-ic">📋</div>
+          <h3>MCQ Review</h3>
+          <p>Review every multiple-choice question with its correct answer highlighted — organized by topic groups.</p>
+          <span class="mode-go">Open review →</span>
+        </article>
+
+        <article class="mode-card reveal feature" data-nav="quiz">
+          <div class="mode-ic">🎯</div>
+          <h3>Test Yourself</h3>
+          <p>Interactive exam: answer and see right/wrong instantly, then get a full report of your mistakes at the end.</p>
+          <span class="mode-go">Start the quiz →</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ESSAYS ============ -->
+    <section class="view" id="view-essays" hidden>
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">القسم المقالي</h2>
+          <p class="view-sub">اضغط على أي سؤال لفتح الإجابة — الأسئلة المهمة اللي الدكتور أكد عليها عليها علامة ذهبية.</p>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="essaySearch" placeholder="Search questions…" dir="ltr" />
+        </div>
+      </div>
+      <div id="essayTabs" class="tabs"></div>
+      <div id="essayList" class="essay-list"></div>
+    </section>
+
+    <!-- ============ MCQ REVIEW ============ -->
+    <section class="view" id="view-mcq" hidden>
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">مراجعة الـ MCQ</h2>
+          <p class="view-sub">كل الأسئلة بإجاباتها الصحيحة محددة بالأخضر — للمراجعة والقراءة.</p>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="mcqSearch" placeholder="Search MCQ…" dir="ltr" />
+        </div>
+      </div>
+      <div id="mcqList" class="mcq-list"></div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="view" id="view-quiz" hidden>
+
+      <!-- Quiz setup -->
+      <div id="quizSetup" class="quiz-setup">
+        <h2 class="view-title">اختبر نفسك</h2>
+        <p class="view-sub">اختار عدد الأسئلة واضبط الإعدادات، ويلا بينا.</p>
+
+        <div class="setup-block">
+          <h4>عدد الأسئلة</h4>
+          <div id="quizCount" class="chip-row"></div>
+        </div>
+
+        <div class="setup-block">
+          <h4>إعدادات</h4>
+          <label class="switch"><input type="checkbox" id="optShuffle" checked /><span></span> ترتيب عشوائي للأسئلة</label>
+          <label class="switch"><input type="checkbox" id="optShuffleOpts" checked /><span></span> ترتيب عشوائي للاختيارات</label>
+          <label class="switch"><input type="checkbox" id="optInstant" checked /><span></span> تصحيح فوري بعد كل إجابة</label>
+        </div>
+
+        <button class="btn btn-primary big" id="startQuiz">ابدأ الاختبار</button>
+      </div>
+
+      <!-- Quiz runtime -->
+      <div id="quizRun" class="quiz-run" hidden>
+        <div class="quiz-top">
+          <button class="icon-btn" id="quizExit" title="Exit">✕</button>
+          <div class="quiz-progress"><i id="quizBar"></i></div>
+          <div class="quiz-meta">
+            <span id="quizCounter">1 / 10</span>
+            <span class="quiz-score" id="quizScore">✓ 0</span>
+          </div>
+        </div>
+        <div id="quizCard" class="quiz-card"></div>
+        <div class="quiz-foot">
+          <button class="btn btn-ghost" id="quizSkip">تخطٍّ</button>
+          <button class="btn btn-primary" id="quizNext" disabled>تأكيد الإجابة</button>
+        </div>
+      </div>
+
+      <!-- Quiz results -->
+      <div id="quizResult" class="quiz-result" hidden></div>
+    </section>
+
+  </main>
+
+  <footer id="footer" dir="ltr">
+    <p>Multimedia Final Revision · Crafted with care for smart studying</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
